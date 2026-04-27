@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orbit — Design Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  html, body { margin: 0; padding: 0; font-family: 'Lexend', sans-serif; background: #1a1c1c; }
+</style>
+<link rel="stylesheet" href="src/styles.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="src/theme.jsx"></script>
+<script type="text/babel" src="src/chrome.jsx"></script>
+<script type="text/babel" src="src/screens.jsx"></script>
+
+<script type="text/babel">
+const { useEffect, useRef } = React;
+
+// Themed wrapper — applies CSS vars to the screen root
+function ThemedScreen({ theme = "voxel", children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current) window.applyOrbitTheme(ref.current, theme);
+  }, [theme]);
+  return (
+    <div ref={ref} className="orbit-screen" data-theme={theme}>
+      {children}
+    </div>
+  );
+}
+
+function App() {
+  const noop = () => {};
+
+  const mkRow = (theme, labelSuffix) => (
+    <DCSection id={`row-${theme}`} title={`Direction · ${window.ORBIT_THEMES[theme].name} ${window.ORBIT_THEMES[theme].cn}`}>
+      <DCArtboard id={`${theme}-home`} label={`Home / Overworld${labelSuffix}`} width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenHome onOpenNudge={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-nudge`} label="The Nudge (hero)" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenNudge onYes={noop} onNo={noop} onProfile={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-profile`} label="Profile deep-dive" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenProfile onBack={noop} onYes={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-match`} label="Match confirmed" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenMatch onMet={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-onboard`} label="Onboarding" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenOnboard onNext={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-feedback`} label="Post-meeting" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenFeedback onDone={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-orbits`} label="Orbits / history" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenOrbits onOpenEntry={noop} onNav={noop} /></ThemedScreen>
+      </DCArtboard>
+      <DCArtboard id={`${theme}-you`} label="You / character" width={390} height={844}>
+        <ThemedScreen theme={theme}><ScreenYou onNav={noop} /></ThemedScreen>
+      </DCArtboard>
+    </DCSection>
+  );
+
+  return (
+    <DesignCanvas title="ORBIT · 轨道" subtitle="Serendipity app — 3 visual directions × 6 screens">
+      {mkRow("voxel", " (hero)")}
+      {mkRow("constellation", "")}
+      {mkRow("street", "")}
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

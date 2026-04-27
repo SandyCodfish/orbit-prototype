@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orbit — Interactive Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+  html, body { margin: 0; padding: 0; font-family: 'Lexend', sans-serif; background: #151617; min-height: 100vh; }
+  body {
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(158,249,119,0.04), transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(251,192,45,0.04), transparent 40%);
+  }
+  .frame {
+    width: 390px; height: 844px; background: #faf9f9;
+    border: 4px solid #1a1c1c;
+    box-shadow: 0 0 0 12px #2a2c2e, 16px 16px 0 12px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .frame-label {
+    position: fixed; top: 20px; left: 20px; color: #faf9f9;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    letter-spacing: 0.14em; font-size: 11px; text-transform: uppercase; opacity: 0.8;
+  }
+  .frame-label .big { font-size: 22px; letter-spacing: -0.01em; text-transform: none; display: block; margin-bottom: 4px; }
+  .nav-hint {
+    position: fixed; bottom: 20px; left: 20px; color: #faf9f9;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    letter-spacing: 0.14em; font-size: 10px; text-transform: uppercase;
+    opacity: 0.6; max-width: 260px; line-height: 1.5;
+  }
+  .screen-tabs {
+    position: fixed; top: 20px; right: 20px;
+    display: flex; gap: 4px; flex-wrap: wrap;
+    max-width: 540px; justify-content: flex-end;
+  }
+  .tab {
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 7px 10px; background: transparent; color: #faf9f9;
+    border: 2px solid #3a3c3e; cursor: pointer;
+  }
+  .tab.active { background: #faf9f9; color: #1a1c1c; border-color: #faf9f9; }
+  .tab.group-label { opacity: 0.5; border: 0; padding: 7px 4px 7px 10px; cursor: default; }
+</style>
+<link rel="stylesheet" href="src/styles.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#151617">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#151617" />
+    <!-- voxel glyph -->
+    <g transform="translate(450 200)">
+      <rect x="0" y="0" width="300" height="300" fill="#9ef977" stroke="#1a1c1c" stroke-width="8" />
+      <rect x="0" y="0" width="300" height="300" fill="url(#shine)" />
+      <rect x="40" y="40" width="60" height="60" fill="#1a1c1c" />
+      <rect x="200" y="40" width="60" height="60" fill="#1a1c1c" />
+      <rect x="80" y="180" width="140" height="40" fill="#1a1c1c" />
+    </g>
+    <text x="600" y="620" fill="#faf9f9" font-family="Space Grotesk, sans-serif" font-weight="900" font-size="72" text-anchor="middle" letter-spacing="-2">ORBIT</text>
+    <text x="600" y="680" fill="#9ef977" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" text-anchor="middle" letter-spacing="8">轨道 · SERENDIPITY</text>
+    <defs>
+      <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.2" />
+        <stop offset="1" stop-color="#000000" stop-opacity="0.2" />
+      </linearGradient>
+    </defs>
+  </svg>
+</template>
+<div id="root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="src/theme.jsx"></script>
+<script type="text/babel" src="src/orbit-store.jsx"></script>
+<script type="text/babel" src="src/chrome.jsx"></script>
+<script type="text/babel" src="src/screens.jsx"></script>
+<script type="text/babel" src="src/discover.jsx"></script>
+<script type="text/babel" src="src/you.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+const DEFAULTS = /*EDITMODE-BEGIN*/{
+  "direction": "voxel",
+  "persona": "mira",
+  "distance": 40,
+  "vibeMatch": 94,
+  "language": "bilingual"
+}/*EDITMODE-END*/;
+
+// Primary tabs = bottom nav. Sub-screens exposed separately.
+const TABS_MAIN = [
+  { id: "orbit", label: "Orbit" },
+  { id: "discover", label: "Discover" },
+  { id: "messages", label: "Messages" },
+  { id: "you", label: "You" },
+];
+const TABS_SUB = [
+  { id: "nudge", label: "Nudge" },
+  { id: "task", label: "Task" },
+  { id: "compose", label: "Compose" },
+  { id: "thread", label: "Thread" },
+  { id: "match", label: "Match" },
+  { id: "feedback", label: "Feedback" },
+];
+
+function App() {
+  const [tw, setTw] = useTweaks(DEFAULTS);
+  const [screen, setScreen] = useState("orbit");
+  const [activeTask, setActiveTask] = useState(null);
+  const [activeThread, setActiveThread] = useState(null);
+  const screenRef = useRef(null);
+
+  useEffect(() => {
+    if (screenRef.current) window.applyOrbitTheme(screenRef.current, tw.direction);
+  }, [tw.direction, screen]);
+
+  const nav = (id) => setScreen(id);
+
+  const openTask = (t) => { setActiveTask(t); setScreen("task"); };
+  const openThread = (t) => { setActiveThread(t); setScreen("thread"); };
+
+  const currentScreen = () => {
+    switch (screen) {
+      case "orbit":    return <ScreenHome onOpenNudge={() => nav("nudge")} onNav={nav} onOpenCompose={() => nav("compose")} />;
+      case "discover": return <ScreenDiscover onNav={nav} onOpenTask={openTask} onCompose={() => nav("compose")} />;
+      case "home":     return <ScreenHome onOpenNudge={() => nav("nudge")} onNav={nav} onOpenCompose={() => nav("compose")} />;
+      case "messages": return <ScreenMessages onNav={nav} onOpenThread={openThread} />;
+      case "you":      return <ScreenYou onNav={nav}
+                          onEditMaterial={() => {}}
+                          onViewMatch={() => nav("match")}
+                          onViewFeedback={() => nav("feedback")}
+                          onOpenEncounter={() => nav("feedback")}
+                        />;
+      case "home":     return <ScreenHome onOpenNudge={() => nav("nudge")} />;
+      case "nudge":    return <ScreenNudge onYes={() => nav("match")} onNo={() => nav("discover")} onProfile={() => nav("you")} />;
+      case "task":     return <ScreenTaskDetail task={activeTask || window.ORBIT_TASKS[0]} onBack={() => nav("discover")} onAccept={() => nav("match")} onMessage={() => { setActiveThread(window.ORBIT_THREADS[0]); nav("thread"); }} />;
+      case "compose":  return <ScreenCompose onBack={() => nav("discover")} onPost={() => nav("discover")} />;
+      case "thread":   return <ScreenThread thread={activeThread || window.ORBIT_THREADS[0]} onBack={() => nav("messages")} />;
+      case "match":    return <ScreenMatch onMet={() => nav("feedback")} />;
+      case "feedback": return <ScreenFeedback onDone={() => nav("you")} />;
+      default:         return null;
+    }
+  };
+
+  const themeMeta = window.ORBIT_THEMES[tw.direction];
+  const isMain = TABS_MAIN.some(t => t.id === screen);
+
+  return (
+    <>
+      <div className="frame-label" data-screen-label={`Orbit · ${themeMeta.name}`}>
+        <span className="big">ORBIT · 轨道</span>
+        {themeMeta.name} · {themeMeta.cn}
+      </div>
+
+      <div className="screen-tabs">
+        <span className="tab group-label">MAIN</span>
+        {TABS_MAIN.map(s => (
+          <button key={s.id} className={`tab ${screen === s.id ? "active" : ""}`} onClick={() => nav(s.id)}>{s.label}</button>
+        ))}
+        <span className="tab group-label">FLOW</span>
+        {TABS_SUB.map(s => (
+          <button key={s.id} className={`tab ${screen === s.id ? "active" : ""}`} onClick={() => nav(s.id)}>{s.label}</button>
+        ))}
+      </div>
+
+      <div className="frame">
+        <div ref={screenRef} className="orbit-screen" data-theme={tw.direction}>
+          {currentScreen()}
+        </div>
+      </div>
+
+      <div className="nav-hint">
+        {isMain ? "Four primary tabs: Orbit (overworld) · Discover (quests) · Messages · You. All utility buttons live inside each tab." : "Sub-flow — tap back to return to a main tab."}
+      </div>
+
+      <TweaksPanel defaults={DEFAULTS} values={tw} onChange={setTw}>
+        <TweakSection title="Visual Direction">
+          <TweakRadio id="direction" label="Style" options={[
+            { value: "voxel", label: "Voxel · 方块" },
+            { value: "constellation", label: "Constellation · 星图" },
+            { value: "street", label: "Street · 街区" },
+          ]} />
+        </TweakSection>
+        <TweakSection title="Encounter">
+          <TweakRadio id="persona" label="Sample persona" options={[
+            { value: "mira", label: "Mira — editor + coffee nerd" },
+            { value: "kenji", label: "Kenji — post-rock drummer" },
+            { value: "zoe", label: "Zoe — VC scouting founders" },
+          ]} />
+          <TweakSlider id="distance" label="Distance (m)" min={5} max={200} step={5} />
+          <TweakSlider id="vibeMatch" label="Vibe match (%)" min={0} max={100} step={1} />
+        </TweakSection>
+        <TweakSection title="Copy">
+          <TweakRadio id="language" label="Language" options={[
+            { value: "bilingual", label: "Bilingual (EN + 中文)" },
+            { value: "en", label: "English only" },
+            { value: "zh", label: "中文 only" },
+          ]} />
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

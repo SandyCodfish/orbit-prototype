@@ -1,0 +1,461 @@
+/* Orbit — shared screen styles. All sizes assume a 390px mobile viewport. */
+
+:root {
+  --ink: #1a1c1c;
+  --surface: #faf9f9;
+  --surface-2: #eeeeee;
+  --surface-3: #e3e2e2;
+  --surface-4: #dadada;
+  --primary: #226d00;
+  --primary-fill: #9ef977;
+  --primary-mid: #55aa33;
+  --secondary: #7b573b;
+  --secondary-fill: #fecdab;
+  --accent: #fbc02d;
+  --danger: #ba1a1a;
+  --shadow: rgba(26, 28, 28, 1);
+  --hi: rgba(255, 255, 255, 0.85);
+  --lo: rgba(0, 0, 0, 0.25);
+  --grid: #55aa33;
+  --grid-line: rgba(0, 0, 0, 0.12);
+  --map-bg: #55aa33;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Lexend", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.orbit-screen {
+  width: 390px;
+  height: 844px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.orbit-screen[data-theme="constellation"] { background: var(--surface); }
+.orbit-screen[data-theme="street"] { background: var(--surface); }
+
+/* ─── Typography ─── */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.t-h1 { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; letter-spacing: -0.02em; }
+.t-h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; }
+.t-h3 { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+.t-label { font-family: var(--font-display); font-weight: 700; font-size: 11px; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
+.t-mono { font-family: "Space Grotesk", monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.t-body { font-family: var(--font-body); font-size: 14px; line-height: 1.55; }
+.t-body-sm { font-family: var(--font-body); font-size: 12px; line-height: 1.5; }
+.t-cn { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; }
+
+/* ─── Block (beveled) primitive ─── */
+.block {
+  position: relative;
+  background: var(--surface-2);
+  border: 4px solid var(--ink);
+  border-top-color: var(--hi);
+  border-left-color: var(--hi);
+  border-bottom-color: var(--ink);
+  border-right-color: var(--ink);
+}
+.block-flat {
+  background: var(--surface-2);
+  border: 4px solid var(--ink);
+}
+.block-inset {
+  background: var(--surface-3);
+  border: 4px solid var(--ink);
+  border-top-color: var(--ink);
+  border-left-color: var(--ink);
+  border-bottom-color: var(--hi);
+  border-right-color: var(--hi);
+}
+.block-shadow { box-shadow: 4px 4px 0 0 var(--shadow); }
+.block-shadow-lg { box-shadow: 6px 6px 0 0 var(--shadow); }
+
+/* Constellation: soft rounded cards, subtle border */
+.orbit-screen[data-theme="constellation"] .block,
+.orbit-screen[data-theme="constellation"] .block-flat,
+.orbit-screen[data-theme="constellation"] .block-inset {
+  background: var(--surface-2);
+  border: 1px solid rgba(241, 197, 74, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px rgba(241, 197, 74, 0.08), 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.orbit-screen[data-theme="constellation"] .block-shadow,
+.orbit-screen[data-theme="constellation"] .block-shadow-lg { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+
+/* Street: sharp corners, thin outline, aggressive shadow */
+.orbit-screen[data-theme="street"] .block,
+.orbit-screen[data-theme="street"] .block-flat,
+.orbit-screen[data-theme="street"] .block-inset {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+.orbit-screen[data-theme="street"] .block-shadow { box-shadow: 3px 3px 0 0 var(--ink); }
+.orbit-screen[data-theme="street"] .block-shadow-lg { box-shadow: 5px 5px 0 0 var(--ink); }
+
+/* ─── Status bar ─── */
+.statusbar {
+  height: 44px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+  color: var(--ink);
+}
+.statusbar .sb-right { display: flex; gap: 6px; align-items: center; }
+
+/* ─── Top bar ─── */
+.topbar {
+  height: 56px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-3);
+  border-bottom: 4px solid var(--ink);
+  flex-shrink: 0;
+  position: relative;
+}
+.orbit-screen[data-theme="constellation"] .topbar {
+  background: var(--surface-2);
+  border-bottom: 1px solid rgba(241, 197, 74, 0.2);
+}
+.orbit-screen[data-theme="street"] .topbar {
+  background: var(--surface);
+  border-bottom: 2px solid var(--ink);
+}
+.topbar-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+  padding: 0;
+}
+.icon-btn .material-symbols-outlined { font-size: 24px; }
+
+/* ─── Bottom nav ─── */
+.bottomnav {
+  display: flex;
+  height: 68px;
+  background: var(--surface-3);
+  border-top: 4px solid var(--ink);
+  flex-shrink: 0;
+}
+.orbit-screen[data-theme="constellation"] .bottomnav {
+  background: var(--surface-2);
+  border-top: 1px solid rgba(241, 197, 74, 0.2);
+}
+.orbit-screen[data-theme="street"] .bottomnav {
+  background: var(--surface);
+  border-top: 2px solid var(--ink);
+}
+.bottomnav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.6;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.bottomnav-item.active {
+  opacity: 1;
+  background: var(--primary);
+  color: #fff;
+  border-top: 3px solid var(--ink);
+  border-bottom: 3px solid var(--hi);
+  margin-top: -4px;
+}
+.orbit-screen[data-theme="constellation"] .bottomnav-item.active {
+  background: transparent;
+  color: var(--primary);
+  border: 0;
+  margin: 0;
+}
+.orbit-screen[data-theme="constellation"] .bottomnav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  width: 6px; height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--primary);
+}
+.orbit-screen[data-theme="street"] .bottomnav-item.active {
+  background: var(--ink);
+  color: var(--primary);
+  border: 0;
+  margin: 0;
+}
+.bottomnav-item .material-symbols-outlined { font-size: 22px; }
+
+/* ─── Buttons ─── */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-top-color: var(--hi);
+  border-left-color: var(--hi);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 80ms, box-shadow 80ms;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary-fill { background: var(--primary-fill); color: var(--ink); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.ghost { background: transparent; box-shadow: none; border-color: var(--ink); }
+.btn.full { width: 100%; }
+
+.orbit-screen[data-theme="constellation"] .btn {
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  box-shadow: none;
+  padding: 14px 22px;
+}
+.orbit-screen[data-theme="constellation"] .btn.primary { background: var(--primary); color: #0b0f1d; }
+.orbit-screen[data-theme="constellation"] .btn.primary-fill { background: var(--primary-fill); color: #0b0f1d; border-color: var(--primary-fill); }
+.orbit-screen[data-theme="constellation"] .btn.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+
+.orbit-screen[data-theme="street"] .btn {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 13px 18px;
+}
+.orbit-screen[data-theme="street"] .btn.primary { background: var(--primary); color: #fff; }
+
+/* ─── Chip / tag ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px 4px;
+  background: var(--surface-3);
+  border: 2px solid var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.chip.fill { background: var(--primary-fill); }
+.chip.accent { background: var(--accent); }
+.chip.secondary { background: var(--secondary-fill); }
+.orbit-screen[data-theme="constellation"] .chip {
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  padding: 4px 10px;
+}
+.orbit-screen[data-theme="constellation"] .chip.fill { background: rgba(241,197,74,0.15); }
+.orbit-screen[data-theme="constellation"] .chip.secondary { color: var(--accent); border-color: var(--accent); }
+.orbit-screen[data-theme="street"] .chip {
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--surface);
+}
+.orbit-screen[data-theme="street"] .chip.fill { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ─── Avatar (voxel block portrait) ─── */
+.avatar {
+  position: relative;
+  background: var(--surface-3);
+  border: 3px solid var(--ink);
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--shadow);
+  flex-shrink: 0;
+}
+.orbit-screen[data-theme="constellation"] .avatar {
+  border: 1px solid var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(241, 197, 74, 0.35);
+  background: radial-gradient(circle at 30% 30%, #1b2540 0%, #0b0f1d 70%);
+}
+.orbit-screen[data-theme="street"] .avatar {
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Voxel pixel face — built from CSS gradients */
+.voxel-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* ─── Map grid (voxel overworld) ─── */
+.overworld {
+  position: absolute;
+  inset: 0;
+  background-color: var(--map-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--grid-line) 2px, transparent 2px);
+  background-size: 48px 48px;
+  overflow: hidden;
+}
+.orbit-screen[data-theme="voxel"] .overworld::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(0,0,0,0.04) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.04) 75%),
+    linear-gradient(45deg, rgba(0,0,0,0.04) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.04) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  pointer-events: none;
+}
+
+/* Constellation overworld: dark sky with scattered dots */
+.orbit-screen[data-theme="constellation"] .overworld {
+  background-color: #050813;
+  background-image:
+    radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(241,197,74,0.8), transparent),
+    radial-gradient(1px 1px at 85% 80%, rgba(138,167,255,0.7), transparent),
+    radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(1px 1px at 55% 25%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 30% 50%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(1px 1px at 60% 90%, rgba(241,197,74,0.5), transparent),
+    linear-gradient(180deg, #0b0f1d 0%, #050813 100%);
+}
+
+/* Street overworld: flat map with faint grid */
+.orbit-screen[data-theme="street"] .overworld {
+  background-color: var(--map-bg);
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0,0,0,0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.12) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 120px 120px, 120px 120px;
+}
+
+/* ─── XP bar / segmented bar ─── */
+.xp-bar {
+  height: 22px;
+  background: var(--surface-3);
+  border: 3px solid var(--ink);
+  border-top-color: var(--ink);
+  border-left-color: var(--ink);
+  border-bottom-color: var(--hi);
+  border-right-color: var(--hi);
+  padding: 2px;
+  display: flex;
+  gap: 2px;
+}
+.xp-seg {
+  flex: 1;
+  background: transparent;
+}
+.xp-seg.filled { background: var(--primary-fill); box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -2px 0 rgba(0,0,0,0.15); }
+
+.orbit-screen[data-theme="constellation"] .xp-bar { border: 1px solid var(--primary); border-radius: 999px; background: transparent; }
+.orbit-screen[data-theme="constellation"] .xp-seg.filled { background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; box-shadow: 0 0 8px var(--primary); }
+.orbit-screen[data-theme="street"] .xp-bar { border: 1px solid var(--ink); border-radius: 2px; }
+.orbit-screen[data-theme="street"] .xp-seg.filled { background: var(--primary); }
+
+/* ─── Shared dividers ─── */
+.hr-block { height: 4px; background: var(--ink); border: 0; margin: 0; }
+.orbit-screen[data-theme="constellation"] .hr-block { background: rgba(241, 197, 74, 0.2); height: 1px; }
+.orbit-screen[data-theme="street"] .hr-block { background: var(--ink); height: 1px; }
+
+/* Pixel-style scanline face (used for avatars) */
+.pixel-face {
+  display: grid;
+  width: 100%; height: 100%;
+}
+
+/* Pulse ring */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pulse-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--primary);
+  animation: pulseRing 2.2s ease-out infinite;
+  pointer-events: none;
+}
+.orbit-screen[data-theme="constellation"] .pulse-ring { border-color: var(--primary); border-radius: 50%; }
+.orbit-screen[data-theme="street"] .pulse-ring { border-color: var(--primary); }
+
+/* High-match halo glow — pulses the glowing box-shadow */
+@keyframes haloGlow {
+  0%, 100% { filter: brightness(1) saturate(1.05); }
+  50% { filter: brightness(1.18) saturate(1.25); }
+}
+.halo-glow { animation: haloGlow 1.8s ease-in-out infinite; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.bob { animation: bob 2.4s ease-in-out infinite; }
+
+/* Scrollable content area inside fixed-size screen */
+.scroll-y {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.scroll-y::-webkit-scrollbar { width: 0; }
